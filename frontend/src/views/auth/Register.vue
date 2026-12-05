@@ -122,13 +122,23 @@ const validatePass2 = (rule, value, callback) => {
   }
 }
 
+const validateCid = (rule, value, callback) => {
+  if (!value) {
+    callback(new Error('请输入CID'))
+  } else if (!/^\d{4}$/.test(value)) {
+    callback(new Error('CID必须是4位数字'))
+  } else {
+    callback()
+  }
+}
+
 const rules = {
   username: [
     { required: true, message: '请输入用户名', trigger: 'blur' },
     { min: 3, max: 20, message: '用户名长度3-20个字符', trigger: 'blur' }
   ],
   cid: [
-    { required: true, message: '请输入CID', trigger: 'blur' }
+    { required: true, validator: validateCid, trigger: 'blur' }
   ],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },
